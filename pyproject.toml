@@ -1,0 +1,7 @@
+[project]
+name = "ssanta"
+version = "0.1.0"
+description = "Secret Santa with a festive reveal game"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
