@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#050a18">
 <title>🎁 Your Secret Santa Mission</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,600&family=Nunito:wght@600;800;900&display=swap">
@@ -576,6 +577,7 @@
       if (muted || !init()) return;
       const t = ac.currentTime + when;
       for (const [m, a, k] of [[1, 1, 1], [2.76, .35, .5], [5.4, .14, .3], [8.93, .06, .2]]) {
+        if (freq * m > Math.min(16000, ac.sampleRate * .45)) continue; // above hearing / Nyquist
         const o = ac.createOscillator(), g = ac.createGain();
         o.frequency.value = freq * m;
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + .006);
